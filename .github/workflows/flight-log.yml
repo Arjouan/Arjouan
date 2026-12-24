@@ -1,4 +1,4 @@
-name: Update flight manifest and radar
+name: Redraw the R-Type level
 
 on:
   schedule:
@@ -18,28 +18,20 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate flight-manifest cards
-        env:
-          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
-        run: node scripts/generate-flight-manifest.mjs
-
-      - name: Generate flight radar
+      - name: Draw the past year of contributions as a level
         env:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/generate-flight-radar.mjs
-
-      - name: Generate light-mode variants
-        run: node scripts/generate-light-variants.mjs
+        run: node scripts/generate-rtype-level.mjs
 
       - name: Commit if changed
         run: |
-          git add -A -- '*.svg'
+          git add -A -- assets/level
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "[BOT] refresh flight manifest and flight radar"
+          git commit -m "[BOT] redraw the R-Type level"
           git push

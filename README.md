@@ -3,15 +3,34 @@
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/banner/header-en-mobile-still.webp" />
     <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/banner/header-en-mobile.webp" />
     <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/banner/header-en-still.webp" />
-    <img src="assets/banner/header-en.webp" alt="Arnaud Jouan, software developer and Product Owner. From EPITECH in Marseille to McGill in Montréal. Open to internships and junior roles." width="100%" />
+    <img src="assets/banner/header-en.webp" alt="Arnaud Jouan, software developer and Product Owner, open to internships and junior roles. A globe follows the route from Singapore, where Arnaud was born, through Vietnam and Australia to EPITECH in Marseille and McGill in Montréal." width="100%" />
+  </picture>
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/blank.svg" />
+    <img src="assets/trip/passport-en.webp" alt="Passport card. Born in Singapore. Lived in Singapore, Vietnam, Australia, France and Canada. Speaks English and French natively, some Spanish and Chinese." align="right" width="43%" />
   </picture>
 </p>
 
-I'm a software engineer who likes knowing why a feature matters before building it.<br />
-4th-year EPITECH student, on a management exchange at McGill in Montréal until summer 2027.<br />
+I'm a software engineer who likes knowing why a feature matters before building it.
+
+I was born in Singapore, grew up there, in Vietnam and in Australia, then studied in France. I'm now in my 4th year at EPITECH, on a management exchange at McGill in Montréal until summer 2027.
+
 **Open to software engineering internships and junior roles.**
 
 [Portfolio](https://arjouan.github.io/Portfolio/) · [LinkedIn](https://www.linkedin.com/in/arnaudjouan) · [Email](mailto:arnaud.jouan@epitech.eu) · [🇫🇷 Lire en français](README.fr.md)
+
+<p align="center">
+  <picture>
+    <source media="(min-width: 601px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/blank.svg" />
+    <img src="assets/trip/passport-en.webp" alt="" width="100%" />
+  </picture>
+  <a href="https://github.com/Arjouan/rtype"><picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-mobile-still.svg" />
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-mobile.svg" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-still.svg" />
+    <img src="assets/level/rtype-en.svg" alt="Pixel-art space shooter where each enemy is a day of GitHub contributions and the two busiest days are the bosses." width="100%" />
+  </picture></a>
+</p>
 
 ## Projects
 
@@ -20,43 +39,43 @@ I'm a software engineer who likes knowing why a feature matters before building 
 One click sets up your whole PC: volume, brightness, lights, apps and games.<br />
 I'm Product Owner and developer in a team of five. I own the backlog and write Rust and TypeScript.
 
-<a href="https://teamnexum.github.io/NexumWebsite/"><img src="assets/projects/nexum-en.webp" alt="Nexum home screen switching between the Gaming, Focus, Streaming and Chill profiles" width="100%" /></a>
+<p align="center">
+  <a href="https://teamnexum.github.io/NexumWebsite/"><picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/projects/ticket-nexum-en-mobile-still.webp" />
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/projects/ticket-nexum-en-mobile.webp" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/projects/ticket-nexum-en-still.webp" />
+    <img src="assets/projects/ticket-nexum-en.webp" alt="Nexum home screen switching between the Focus, Gaming, Streaming and Chill profiles. Built with Rust, Tauri 2, React, TypeScript and SQLite." width="100%" />
+  </picture></a>
+</p>
 
-`Rust` `Tauri 2` `React` `TypeScript` `SQLite`
+### Meridian and R-Type
 
-### [Meridian](https://github.com/Arjouan/Meridian)
+<p align="center">
+  <a href="https://github.com/Arjouan/Meridian"><img src="assets/projects/small-meridian-en.webp" alt="Meridian containers page: a table of containers with their type, status, vessel and port. Built with NestJS, Next.js, TypeScript and PostgreSQL." width="408" /></a>
+  <a href="https://github.com/Arjouan/rtype"><img src="assets/projects/small-rtype-en.webp" alt="R-Type: a pixel-art ship firing at enemies in space. Built with C++20 and SFML, with a custom ECS and UDP protocol." width="408" /></a>
+</p>
 
-A vessel and container management system for small shipping carriers.<br />
-My solo project, from the database schema to the web pages, with unit tests and CI.
-
-<a href="https://github.com/Arjouan/Meridian"><img src="assets/projects/meridian.webp" alt="Meridian containers page: a table of containers with their type, status, vessel and port" width="100%" /></a>
-
-`TypeScript` `NestJS` `Next.js` `Prisma` `PostgreSQL` `Docker`
-
-### [R-Type](https://github.com/Arjouan/rtype)
-
-A multiplayer remake of the 1987 arcade game, with a custom ECS and UDP protocol.<br />
-In a team of five, I built two bosses, the kamikaze enemies, and the laser and rocket weapons.
-
-<a href="https://github.com/Arjouan/rtype"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/projects/rtype-still.webp" />
-  <img src="assets/projects/rtype.webp" alt="Pixel-art scene: a small ship fires lasers at red kamikaze enemies" width="100%" />
-</picture></a>
-<sub>Scene redrawn for this page, not a game screenshot.</sub>
-
-`C++20` `SFML` `UDP` `CMake`
+- **[Meridian](https://github.com/Arjouan/Meridian)**: vessel and container management for small shipping carriers. My solo project, with unit tests and CI.
+- **[R-Type](https://github.com/Arjouan/rtype)**: a multiplayer remake of the 1987 arcade game. I built two bosses, the kamikaze enemies, and the laser and rocket weapons.
 
 More school projects: [Year 1](https://github.com/Arjouan/Epitech-Year-1-Projects) · [Year 2](https://github.com/Arjouan/Epitech-Year-2-Projects) · [Year 3](https://github.com/Arjouan/Epitech-Year-3-Projects)
 
 ## Internships
 
-- **REACTIS Group**, software developer (Mar - Aug 2026): production Java features for an aeronautical maintenance application.
-- **BARJANE**, internal IT referent (Sep 2025 - Feb 2026): disaster recovery plan, workflow automation and website modernization.
-- **CPAM**, Java developer (Sep - Dec 2024): moved a legacy application from Java 6 to Java 8 and added unit tests.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/stamps-en-mobile.webp" />
+    <img src="assets/trip/stamps-en.webp" alt="Three passport stamps. REACTIS: software developer, March to August 2026. BARJANE: internal IT, 2025 to 2026. CPAM: Java developer, September to December 2024." width="100%" />
+  </picture>
+</p>
+
+- **REACTIS Group**: production Java features for an aeronautical maintenance application.
+- **BARJANE**: disaster recovery plan, workflow automation and website modernization.
+- **CPAM**: moved a legacy application from Java 6 to Java 8 and added unit tests.
 
 <p align="center">
   <a href="mailto:arnaud.jouan@epitech.eu"><picture>
     <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/banner/footer-en-mobile.webp" />
-    <img src="assets/banner/footer-en.webp" alt="Next stop: your team? Email arnaud.jouan@epitech.eu" width="100%" />
+    <img src="assets/banner/footer-en.webp" alt="Next stop: your team? The route runs from Singapore to Montréal, and the last leg is open. Email arnaud.jouan@epitech.eu" width="100%" />
   </picture></a>
 </p>
