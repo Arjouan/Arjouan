@@ -1,5 +1,6 @@
 // Turns the past year of GitHub contributions into a small R-Type level.
 // Every active day is an enemy (tougher on busier days) and the two busiest days are the bosses.
+// scripts/data/story.json makes the year mine: what each busy day was for, where I lived and what I was doing.
 // Writes assets/level/rtype-{en,fr}{-mobile}{-still}.svg. The flight-log workflow can run it daily.
 // Reads the public contributions page, so the level matches what visitors see; if that page changes,
 // it falls back to the GraphQL API (GH_STATS_TOKEN or GITHUB_TOKEN). All sprites are original.
@@ -7,10 +8,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const USERNAME = "Arjouan";
 const COPY = {
-  en: { months: "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC", title: "MY YEAR ON GITHUB", boss: (n, d) => `BOSS: ${n} ON ${d}`, clear: "LEVEL CLEAR", total: (n) => `${n} CONTRIBUTIONS`,
-    label: (n) => `Pixel-art space shooter drawn from ${n} GitHub contributions. Each enemy is a day of work, and the two busiest days are the bosses.` },
-  fr: { months: "JANV FÉVR MARS AVR MAI JUIN JUIL AOÛT SEPT OCT NOV DÉC", title: "MON ANNÉE SUR GITHUB", boss: (n, d) => `BOSS : ${n} LE ${d}`, clear: "NIVEAU TERMINÉ", total: (n) => `${n} CONTRIBUTIONS`,
-    label: (n) => `Jeu de tir spatial en pixel art, dessiné à partir de ${n} contributions GitHub. Chaque ennemi est un jour de travail, et les deux jours les plus chargés sont les boss.` },
+  en: { months: "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC", title: "MY YEAR ON GITHUB", boss: (n, d, name = "BOSS") => `${name}: ${n} ON ${d}`, clear: "LEVEL CLEAR", total: (n) => `${n} CONTRIBUTIONS`,
+    label: (n) => `Pixel-art space shooter drawn from ${n} GitHub contributions. Each enemy is a day of work, and the two busiest days are the bosses. The background goes from Marseille to Montréal.` },
+  fr: { months: "JANV FÉVR MARS AVR MAI JUIN JUIL AOÛT SEPT OCT NOV DÉC", title: "MON ANNÉE SUR GITHUB", boss: (n, d, name = "BOSS") => `${name} : ${n} LE ${d}`, clear: "NIVEAU TERMINÉ", total: (n) => `${n} CONTRIBUTIONS`,
+    label: (n) => `Jeu de tir spatial en pixel art, dessiné à partir de ${n} contributions GitHub. Chaque ennemi est un jour de travail, et les deux jours les plus chargés sont les boss. Le décor va de Marseille à Montréal.` },
 };
 
 /* ---------- Data ---------- */
@@ -39,7 +40,8 @@ async function fromApi() {
 }
 
 /* ---------- Pixel art ---------- */
-const COLORS = { w: "#e9edf5", c: "#5fe1ff", g: "#7d8799", G: "#4a5266", r: "#e5383b", R: "#8f1d2c", o: "#ff9f1c", y: "#fff27a", p: "#a06bff", P: "#5a35a8", a: "#ffb224", A: "#b06a12", t: "#38c7a0", T: "#1b6f62", k: "#17130c" };
+const COLORS = { w: "#e9edf5", c: "#5fe1ff", g: "#7d8799", G: "#4a5266", r: "#e5383b", R: "#8f1d2c", o: "#ff9f1c", y: "#fff27a", p: "#a06bff", P: "#5a35a8", a: "#ffb224", A: "#b06a12", t: "#38c7a0", T: "#1b6f62", k: "#17130c", 1: "#111631", 2: "#1f2750", 3: "#4a568c", 4: "#8a6a2c" };
+const STORY = JSON.parse(await readFile(new URL("./data/story.json", import.meta.url), "utf8"));
 const mirror = (rows) => [...rows, ...rows.slice(0, -1).reverse()];
 const ART = {
   ship: ["....ww..........", "...wwww.........", "rr.wwwwwwcc.....", "orrwwwwwwwccww..", "orrgwwwwwwwwwwww", "rr.gggggggww....", "...ggg..........", "....g..........."],
@@ -91,8 +93,10 @@ function write(text, x, y, s, { anchor = "start", fill = "#f5efe4" } = {}) {
   const dot = (i, j) => { d += `M${+(at + i * s).toFixed(1)} ${y + j * s}h${s}v${s}h-${s}z`; };
   for (const ch of text) {
     const base = ch.normalize("NFD")[0], accent = ch.normalize("NFD")[1];
+    if (ch === "'") { dot(2, 0); dot(2, 1); }
     (FONT[base] ?? []).forEach((bits, i) => { for (let j = 0; j < 7; j++) if (bits >> j & 1) dot(i, j); });
     if (accent === "\u0301") { dot(2, -2); dot(3, -3); }
+    if (accent === "\u0300") { dot(2, -2); dot(1, -3); }
     if (accent === "\u0302") { dot(1, -2); dot(2, -3); dot(3, -2); }
     at += 6 * s;
   }
@@ -112,11 +116,15 @@ async function build(days, lang, mobile, still) {
   const shift = new Date(days[0].date).getUTCDay(), weeks = [];
   days.forEach((d, i) => { const w = Math.floor((i + shift) / 7); (weeks[w] ??= []).push({ ...d, row: (i + shift) % 7, w }); });
   const foes = weeks.map((w) => w.filter((d) => d.count && !bosses.some((b) => b.date === d.date)));
+  const bossId = (b, i) => STORY.bosses[b.date]?.[1] ?? `boss${i + 1}`;
   const niceDate = (iso) => `${+iso.slice(8)} ${months[+iso.slice(5, 7) - 1]}`;
 
+  const weekOf = (iso) => { const i = days.findIndex((d) => d.date >= iso); return iso < days[0].date || i < 0 ? -1 : Math.floor((i + shift) / 7); };
+  const captions = STORY.captions.map(([date, en, fr]) => ({ w: weekOf(date), text: lang === "fr" ? fr : en })).filter((c) => c.w > 0);
+
   /* Timeline: rush through quiet weeks, slow down for busy ones. */
-  const hit = []; let clock = 1;
-  foes.forEach((f, w) => { clock += f.length ? 0.5 + 0.06 * f.length : foes[w - 1]?.length ? 0.35 : 0.13; hit[w] = clock; });
+  const hit = []; let clock = 1, said = 0;
+  foes.forEach((f, w) => { clock += f.length ? 0.5 + 0.06 * f.length : foes[w - 1]?.length ? 0.35 : 0.13; if (captions.some((c) => c.w === w)) { clock = Math.max(clock, said + 2.2); said = clock; } hit[w] = clock; });
   const last = weeks.length - 1, wavesEnd = clock + 0.8, BOSS = 5.4;
   const bossAt = bosses.map((_, i) => wavesEnd + i * BOSS), clearAt = wavesEnd + bosses.length * BOSS, T = clearAt + 3.4;
   const k = (s) => +(Math.min(Math.max(s / T, 0), 1)).toFixed(5);
@@ -158,12 +166,12 @@ async function build(days, lang, mobile, still) {
     const s = bossAt[i], dies = s + 4.3, weave = [mid, mid - 46, mid + 40, mid - 30, mid + 20, mid];
     weave.forEach((v, n) => path.push([s + 0.5 + n * 0.72, v]));
     const at = (q) => { const n = Math.max(0, Math.min(4.999, (q - s - 0.5) / 0.72)), f = Math.floor(n); return weave[f] + (weave[f + 1] - weave[f]) * (n - f); };
-    arena.push(`<g opacity="0">${show(s, dies)}<g>${slide([[s, W + 20, mid - up], [s + 1, bx, mid - up], [s + 1.8, bx, mid - up - 13], [s + 2.8, bx, mid - up + 15], [s + 3.6, bx, mid - up - 5], [dies, bx, mid - up]])}<use href="#boss${i + 1}"/></g></g>`);
+    arena.push(`<g opacity="0">${show(s, dies)}<g>${slide([[s, W + 20, mid - up], [s + 1, bx, mid - up], [s + 1.8, bx, mid - up - 13], [s + 2.8, bx, mid - up + 15], [s + 3.6, bx, mid - up - 5], [dies, bx, mid - up]])}<use href="#${bossId(b, i)}"/></g></g>`);
     for (let n = 0; n < 8; n++) { const f = s + 1 + n * 0.38, y0 = at(f); shots.push(`<path stroke="#5fe1ff" stroke-width="3" d="M-26 ${r1(y0)}h26" opacity="0">${show(f, f + 0.26)}${slide([[f, nose + 20], [f + 0.26, bx + 7 * px]])}</path>`); arena.push(boom(bx + 7 * px, y0, f + 0.26, 0.6)); }
     for (let n = 0; n < 4; n++) { const f = s + 1.1 + n * 0.7, hitY = at(f + 0.85), to = hitY + (n % 2 ? 62 : -62); arena.push(`<g opacity="0">${show(f, f + 1.1)}<g>${slide([[f, bx, mid], [f + 1.1, -20, to]])}<path fill="#ff9f1c" d="M-6-3h3v-3h6v3h3v6h-3v3h-6v-3h-3z"/><path fill="#fff27a" d="M-3-3h6v6h-6z"/></g></g>`); }
     [[20, 20], [90, 80], [60, 10], [110, 40], [30, 90], [70, 55]].forEach(([dx, dy], n) => arena.push(boom(bx + dx * px / 5, mid - up + dy * px / 5, dies - 0.4 + n * 0.13, n === 5 ? 3 : 1.6)));
     const bar = mobile ? 100 : 180;
-    arena.push(`<g opacity="0">${show(s, dies + 0.5)}${write(t.boss(b.count, niceDate(b.date)), W - 14, 14, 2, { anchor: "end", fill: "#ffb224" })}<path fill="#3a2a12" d="M${W - 14 - bar} 36h${bar}v5h-${bar}z"/><rect x="${W - 14 - bar}" y="36" height="5" width="${bar}" fill="#e5383b">${track("width", [[s + 1, bar], [dies, 0]])}</rect></g>`);
+    arena.push(`<g opacity="0">${show(s, dies + 0.5)}${write(t.boss(b.count, niceDate(b.date), STORY.bosses[b.date]?.[0]).replace(" :", mobile ? ":" : " :"), W - 14, 14, 2, { anchor: "end", fill: "#ffb224" })}<path fill="#3a2a12" d="M${W - 14 - bar} 36h${bar}v5h-${bar}z"/><rect x="${W - 14 - bar}" y="36" height="5" width="${bar}" fill="#e5383b">${track("width", [[s + 1, bar], [dies, 0]])}</rect></g>`);
   });
 
   /* Finish: the ship leaves on the right and comes back in on the left. */
@@ -175,14 +183,19 @@ async function build(days, lang, mobile, still) {
   foes.forEach((f, w) => { if (f.length) { steps.push([hit[w], sum += f.reduce((n, d) => n + d.count, 0)]); } });
   bosses.forEach((b, i) => steps.push([bossAt[i] + 4.3, sum += b.count])); steps.unshift([0, 0]);
   steps.forEach(([s, n], i) => hud.push(`<g opacity="0">${show(s, steps[i + 1]?.[0] ?? T + 1)}${write(String(n).padStart(4, "0"), 14, 14, 2, { fill: "#5fe1ff" })}</g>`));
-  hud.push(`<g opacity="1">${show(0, wavesEnd)}${write(t.title, W - 14, 14, 2, { anchor: "end" })}</g>`);
+  [{ from: 0, text: t.title }, ...captions.map((c) => ({ from: hit[c.w] - 0.3, text: c.text, fill: "#ffb224" }))].forEach((c, i, all) => hud.push(`<g opacity="${i ? 0 : 1}">${show(c.from, all[i + 1]?.from ?? wavesEnd)}${write(c.text, W - 14, 14, 2, { anchor: "end", fill: c.fill })}</g>`));
   const big = mobile ? 4 : 7, end = (o) => write(t.clear, W / 2, H / 2 - 46, t.clear.length * 6 * big > W - 20 ? big - 1 : big, { anchor: "middle", ...o });
   hud.push(`<g opacity="0">${show(clearAt + 0.3, T - 0.2)}${end({ fill: "#ffb224" })}${write(t.total(total), W / 2, H / 2 + 26, mobile ? 2 : 3, { anchor: "middle" })}</g>`);
 
   /* Grid and month names, on the same squares as the GitHub graph */
   let dots = ""; weeks.forEach((w, i) => w.forEach((d) => { dots += `M${i * CELL + 14} ${row(d.row) - 2}h4v4h-4z`; }));
   let names = "", seen = ""; weeks.forEach((w, i) => { const m = w[0].date.slice(0, 7); if (m !== seen && +w[0].date.slice(8) < 8) names += write(months[+m.slice(5) - 1], i * CELL + 10, H - 24, 2, { fill: "#8a93b8" }); seen = m; });
-  const grid = `<path fill="#1f2547" d="${dots}"/>${names}`;
+  // Behind the graph: Marseille, the sea, then Montréal from the week I arrived.
+  const ground = H - 38, shore = weekOf(STORY.arrival), sea = (shore < 0 ? weeks.length + 30 : shore) * CELL;
+  let waves = ""; for (let x = -W, n = 0; x < sea; x += 20, n++) waves += `M${x + n % 3 * 4} ${ground + n % 2 * 4}h12v2h-12z`;
+  const land = shore < 0 ? "" : `<path fill="${COLORS[3]}" d="M${sea} ${ground - 1}h${(weeks.length + 30) * CELL - sea}v3h-${(weeks.length + 30) * CELL - sea}z"/>`;
+  const scenes = STORY.scenes.map(([date, id]) => [weekOf(date), id]).filter(([w]) => w >= 0).map(([w, id]) => `<use href="#${id}" x="${w * CELL}" y="${ground - STORY.art[id].length * 4 + 6}"/>`).join("");
+  const grid = `${scenes}<path fill="#1f2f5e" d="${waves}"/>${land}<path fill="#2a3160" d="${dots}"/>${names}`;
 
   const stars = [["#39406b", 2, 46, 26], ["#6b78b0", 4, 26, 13], ["#c9d4ff", 8, 12, 6]].map(([c, len, n, sec]) => {
     let d = ""; for (let i = 0; i < (mobile ? n / 2 : n); i++) { const x = r1(rnd() * W), v = r1(rnd() * H); d += `M${x} ${v}h${len}v2h-${len}zM${r1(x + W)} ${v}h${len}v2h-${len}z`; }
@@ -191,7 +204,7 @@ async function build(days, lang, mobile, still) {
 
   const centred = (id, s) => `<g id="${id}"><g transform="translate(${-ART[id][0].length * s / 2} ${-ART[id].length * s / 2})">${pixels(ART[id], s)}</g></g>`;
   const burst = (n, spread, size, colours) => { let out = ""; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + spread, q = spread * (0.5 + 0.5 * ((i * 7) % 5) / 4); out += `<path fill="${colours[i % colours.length]}" d="M${r1(Math.cos(a) * q)} ${r1(Math.sin(a) * q)}h${size}v${size}h-${size}z"/>`; } return out; };
-  const defs = `<g id="ship">${pixels(ART.ship, 2.5)}</g>${["e1", "e2", "e3", "e4"].map((e) => centred(e, e === "e1" ? 3 : 2.5)).join("")}<g id="boss1">${pixels(bossArt(1), px)}</g><g id="boss2">${pixels(bossArt(2), px)}</g>
+  const defs = `<g id="ship">${pixels(ART.ship, 2.5)}</g>${["e1", "e2", "e3", "e4"].map((e) => centred(e, e === "e1" ? 3 : 2.5)).join("")}${bosses.map((b, i) => `<g id="${bossId(b, i)}">${pixels(STORY.art[STORY.bosses[b.date]?.[1]] ?? bossArt(i + 1), px)}</g>`).join("")}${[...new Set(STORY.scenes.map(([, id]) => id))].map((id) => `<g id="${id}">${pixels(STORY.art[id], 4)}</g>`).join("")}
 <g id="b0"><path fill="#fff" d="M-8-4h4v-4h8v4h4v8h-4v4h-8v-4h-4z"/></g><g id="b1">${burst(12, 16, 5, ["#fff27a", "#ff9f1c"])}</g><g id="b2">${burst(14, 27, 3, ["#ff9f1c", "#a4262c"])}</g>
 <g id="rocket"><path fill="#ff9f1c" d="M-14-1.500h6v3h-6z"/><path fill="#e9edf5" d="M-8-2.500h11v5h-11z"/><path fill="#e5383b" d="M3-1.500h4v3h-4z"/></g>`;
 
@@ -234,5 +247,5 @@ for (const lang of ["en", "fr"]) for (const mobile of [false, true]) for (const 
 }
 // The playable version on my portfolio (play.html) reads this file: [date, contributions, level] for each active day.
 const active = days.filter((d) => d.count).map((d) => `[${JSON.stringify(d.date)},${d.count},${d.level}]`);
-await writeFile(new URL("../assets/level/year.json", import.meta.url), `{"days":[\n${active.join(",\n")}\n]}\n`);
+await writeFile(new URL("../assets/level/year.json", import.meta.url), `{"days":[\n${active.join(",\n")}\n],\n"story":${JSON.stringify(STORY)}}\n`);
 console.log(`R-Type level: ${days.reduce((n, d) => n + d.count, 0)} contributions over ${days.filter((d) => d.count).length} active days`);
