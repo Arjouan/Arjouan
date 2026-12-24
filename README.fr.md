@@ -24,11 +24,11 @@ Né à Singapour, j'y ai grandi, ainsi qu'au Vietnam et en Australie, avant d'é
     <source media="(min-width: 601px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/blank.svg" />
     <img src="assets/trip/passport-fr.webp" alt="" width="100%" />
   </picture>
-  <a href="https://arjouan.github.io/Portfolio/play.html"><picture>
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-mobile-still.svg" />
-    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-mobile.svg" />
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-still.svg" />
-    <img src="assets/level/rtype-fr.svg" alt="Jeu de tir spatial en pixel art où chaque ennemi est un jour de contributions GitHub et où les deux jours les plus chargés sont les boss. Cliquez pour y jouer." width="100%" />
+  <a href="https://arjouan.github.io/Portfolio/journey.html"><picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/journey/journey-fr-mobile-still.webp" />
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/journey/journey-fr-mobile.webp" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/journey/journey-fr-still.webp" />
+    <img src="assets/journey/journey-fr.webp" alt="Jeu de plateforme en pixel art où vous jouez Arnaud, de Marseille à Montréal, en passant devant ses projets. Cliquez pour y jouer." width="100%" />
   </picture></a>
 </p>
 
