@@ -24,11 +24,11 @@ I was born in Singapore, grew up there, in Vietnam and in Australia, then studie
     <source media="(min-width: 601px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/blank.svg" />
     <img src="assets/trip/passport-en.webp" alt="" width="100%" />
   </picture>
-  <a href="https://github.com/Arjouan/rtype"><picture>
+  <a href="https://arjouan.github.io/Portfolio/play.html"><picture>
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-mobile-still.svg" />
     <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-mobile.svg" />
     <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-en-still.svg" />
-    <img src="assets/level/rtype-en.svg" alt="Pixel-art space shooter where each enemy is a day of GitHub contributions and the two busiest days are the bosses." width="100%" />
+    <img src="assets/level/rtype-en.svg" alt="Pixel-art space shooter where each enemy is a day of GitHub contributions and the two busiest days are the bosses. Click to play it." width="100%" />
   </picture></a>
 </p>
 
@@ -72,6 +72,17 @@ More school projects: [Year 1](https://github.com/Arjouan/Epitech-Year-1-Project
 - **REACTIS Group**: production Java features for an aeronautical maintenance application.
 - **BARJANE**: disaster recovery plan, workflow automation and website modernization.
 - **CPAM**: moved a legacy application from Java 6 to Java 8 and added unit tests.
+
+## Visitors
+
+Passing through? [Leave your stamp in my passport](https://github.com/Arjouan/Arjouan/issues/new?template=stamp.yml). I approve each one by hand.
+
+<p align="center">
+  <a href="https://github.com/Arjouan/Arjouan/issues/new?template=stamp.yml"><picture>
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/visitors-en-mobile.svg" />
+    <img src="assets/trip/visitors-en.svg" alt="Passport page with the stamps visitors have left, and an empty slot for yours." width="100%" />
+  </picture></a>
+</p>
 
 <p align="center">
   <a href="mailto:arnaud.jouan@epitech.eu"><picture>

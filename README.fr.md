@@ -24,11 +24,11 @@ Né à Singapour, j'y ai grandi, ainsi qu'au Vietnam et en Australie, avant d'é
     <source media="(min-width: 601px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/blank.svg" />
     <img src="assets/trip/passport-fr.webp" alt="" width="100%" />
   </picture>
-  <a href="https://github.com/Arjouan/rtype"><picture>
+  <a href="https://arjouan.github.io/Portfolio/play.html"><picture>
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-mobile-still.svg" />
     <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-mobile.svg" />
     <source media="(prefers-reduced-motion: reduce)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/level/rtype-fr-still.svg" />
-    <img src="assets/level/rtype-fr.svg" alt="Jeu de tir spatial en pixel art où chaque ennemi est un jour de contributions GitHub et où les deux jours les plus chargés sont les boss." width="100%" />
+    <img src="assets/level/rtype-fr.svg" alt="Jeu de tir spatial en pixel art où chaque ennemi est un jour de contributions GitHub et où les deux jours les plus chargés sont les boss. Cliquez pour y jouer." width="100%" />
   </picture></a>
 </p>
 
@@ -72,6 +72,17 @@ Autres projets d'école : [1re année](https://github.com/Arjouan/Epitech-Year-1
 - **REACTIS Group** : fonctionnalités Java en production pour une application de maintenance aéronautique.
 - **BARJANE** : plan de reprise d'activité, automatisation et modernisation de sites web.
 - **CPAM** : passage d'une application existante de Java 6 à Java 8 et ajout de tests unitaires.
+
+## Visiteurs
+
+De passage ? [Laissez votre tampon dans mon passeport](https://github.com/Arjouan/Arjouan/issues/new?template=stamp.yml). Je valide chaque tampon à la main.
+
+<p align="center">
+  <a href="https://github.com/Arjouan/Arjouan/issues/new?template=stamp.yml"><picture>
+    <source media="(max-width: 600px)" srcset="https://github.com/Arjouan/Arjouan/raw/main/assets/trip/visitors-fr-mobile.svg" />
+    <img src="assets/trip/visitors-fr.svg" alt="Page de passeport avec les tampons laissés par les visiteurs, et une place libre pour le vôtre." width="100%" />
+  </picture></a>
+</p>
 
 <p align="center">
   <a href="mailto:arnaud.jouan@epitech.eu"><picture>

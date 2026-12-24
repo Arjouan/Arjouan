@@ -232,4 +232,7 @@ for (const lang of ["en", "fr"]) for (const mobile of [false, true]) for (const 
   const svg = await build(days, lang, mobile, still);
   await writeFile(new URL(`../assets/level/rtype-${lang}${mobile ? "-mobile" : ""}${still ? "-still" : ""}.svg`, import.meta.url), svg);
 }
+// The playable version on my portfolio (play.html) reads this file: [date, contributions, level] for each active day.
+const active = days.filter((d) => d.count).map((d) => `[${JSON.stringify(d.date)},${d.count},${d.level}]`);
+await writeFile(new URL("../assets/level/year.json", import.meta.url), `{"days":[\n${active.join(",\n")}\n]}\n`);
 console.log(`R-Type level: ${days.reduce((n, d) => n + d.count, 0)} contributions over ${days.filter((d) => d.count).length} active days`);

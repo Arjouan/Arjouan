@@ -1,0 +1,31 @@
+name: Stamp my passport / Tamponner mon passeport
+description: Leave your stamp on my GitHub profile. Laissez votre tampon sur mon profil GitHub.
+title: "Passport stamp"
+labels: ["stamp"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your stamp will be public on my profile, next to your GitHub name. I approve each one by hand, so it may take a day or two.
+
+        Votre tampon sera public sur mon profil, avec votre nom GitHub. Je valide chaque tampon à la main, cela peut prendre un jour ou deux.
+  - type: input
+    id: name
+    attributes:
+      label: Name / Nom
+      description: Up to 16 characters. Leave it empty to use your GitHub name. 16 caractères maximum, vide pour votre nom GitHub.
+      placeholder: Ada
+  - type: input
+    id: from
+    attributes:
+      label: From / De
+      description: A city, a country or a company, up to 20 characters. Ville, pays ou entreprise, 20 caractères maximum.
+      placeholder: Montréal
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Shape / Forme
+      options: ["Round / Rond", "Rectangle / Rectangle", "Hexagon / Hexagone"]
+      default: 0
+    validations:
+      required: true

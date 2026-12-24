@@ -1,0 +1,52 @@
+name: Stamp the passport
+
+# Runs only when someone with write access adds or removes the "approved stamp" label.
+on:
+  issues:
+    types: [labeled, unlabeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: visitor-stamps
+
+jobs:
+  stamp:
+    if: github.event.label.name == 'approved stamp'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Update the stamps
+        run: node scripts/stamp-passport.mjs
+
+      - name: Commit if changed
+        run: |
+          git add -A -- data/stamps.json assets/trip
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[BOT] update the visitor stamps"
+          git pull --rebase
+          git push
+
+      - name: Thank the visitor
+        if: github.event.action == 'labeled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --comment "Stamped! Your stamp is on [my profile](https://github.com/Arjouan) and may take a few minutes to show. To have it removed, just comment here.
+
+          Tamponné ! Votre tampon est sur [mon profil](https://github.com/Arjouan), il peut mettre quelques minutes à apparaître. Pour le retirer, laissez un commentaire ici."
