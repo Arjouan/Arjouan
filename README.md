@@ -55,7 +55,7 @@ I'm Product Owner and developer in a team of five. I own the backlog and write R
   <a href="https://github.com/Arjouan/rtype"><img src="assets/projects/small-rtype-en.webp" alt="R-Type: a pixel-art ship firing at enemies in space. Built with C++20 and SFML, with a custom ECS and UDP protocol." width="408" /></a>
 </p>
 
-- **[Meridian](https://github.com/Arjouan/Meridian)**: vessel and container management for small shipping carriers. My solo project, with unit tests and CI.
+- **[Meridian](https://github.com/Arjouan/Meridian)**: vessel and container management for small shipping carriers. My solo project, with unit tests and CI. [Try the demo](https://arjouan.github.io/Meridian/)
 - **[R-Type](https://github.com/Arjouan/rtype)**: a multiplayer remake of the 1987 arcade game. I built two bosses, the kamikaze enemies, and the laser and rocket weapons.
 
 More school projects: [Year 1](https://github.com/Arjouan/Epitech-Year-1-Projects) · [Year 2](https://github.com/Arjouan/Epitech-Year-2-Projects) · [Year 3](https://github.com/Arjouan/Epitech-Year-3-Projects)

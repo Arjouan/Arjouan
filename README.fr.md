@@ -55,7 +55,7 @@ Je suis Product Owner et développeur dans une équipe de cinq. Je porte le back
   <a href="https://github.com/Arjouan/rtype"><img src="assets/projects/small-rtype-fr.webp" alt="R-Type : un vaisseau en pixel art tire sur des ennemis dans l'espace. Développé en C++20 avec SFML, un ECS maison et un protocole UDP." width="408" /></a>
 </p>
 
-- **[Meridian](https://github.com/Arjouan/Meridian)** : gestion de navires et de conteneurs pour les petits transporteurs maritimes. Mon projet solo, avec tests unitaires et CI.
+- **[Meridian](https://github.com/Arjouan/Meridian)** : gestion de navires et de conteneurs pour les petits transporteurs maritimes. Mon projet solo, avec tests unitaires et CI. [Essayer la démo](https://arjouan.github.io/Meridian/)
 - **[R-Type](https://github.com/Arjouan/rtype)** : un remake multijoueur du jeu d'arcade de 1987. J'ai développé deux boss, les ennemis kamikazes, le laser et les roquettes.
 
 Autres projets d'école : [1re année](https://github.com/Arjouan/Epitech-Year-1-Projects) · [2e année](https://github.com/Arjouan/Epitech-Year-2-Projects) · [3e année](https://github.com/Arjouan/Epitech-Year-3-Projects)
